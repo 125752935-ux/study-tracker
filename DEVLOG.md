@@ -1,21 +1,28 @@
-#Development Log
+# Development Log
 
-#Cycle 1 – Title is required ([25/11/26])
+## Cycle 1 – Title is required (25/11/26)
 
-1. **Requirement:** A title is required. Example: title "" with subject "Maths"
-   should return the error "Title is required."
-2. **New test:** `test_empty_title_is_invalid`. It should fail because the
-   `validate` stub always returns an empty list, so no rule exists yet.
-3. **Failing result:** `AssertionError: assert [] == ['Title is required.']`.
-   Expected `['Title is required.']`, actual `[]`. The failure is caused by the
-   missing rule, not a setup error (pytest collected both tests).
+1. **Requirement:** The rule that this tested was title required. The method takes the 
+title first and then the subject. My input was title "" and subject "Maths"
+and the expected output is ["Title is required."]
+2. **New test:** This test is called `test_empty_title_is_invalid`. The input i used was a
+title of "" (an empty string) and a subject again of "Maths". This in turn guaranteed a fail
+because the stub returned an empty list ([]). This fails because it doesn't match the expected 
+["Title is required."] since there was no title rule. 
+3. **Failing result:** The main error line is "AssertionError: assert [] == ['Title is required.']"
+One test failed and one passed. The expected value was ['Title is required.'], which i wrote in the test and the
+actual value was [] , which is what the stub returned. This was a real failure and not a setup problem because pytest
+collected 2 tests, unlike my first attempt where it collected 0 items and it came up with an ImportError.
    ![Cycle 1 red](evidence/cycle1_red.png)
 4. **Change made:** I added an if that checks whether title is an empty string 
-and if it is the method returns a list containing "Title is required".
+and if it is the method returns a list containing "Title is required.".
 5. **Passing result:** Both tests test_valid_task_has_no_errors and 
 test_empty_title_is_invalid passed. I reran the whole suite using python -m pytest -v. 
+![Cycle 1 green](evidence/cycle1_green.png)
 6. **Refactoring:** I did not refactor because I checked if anything was repeated and whether anything was unclear. 
-For example in validator.py, there is only one rule so theres nothing repeated to combine. 
-
-Note: `test_valid_task_has_no_errors` passed before any rules existed.
-It is a baseline check, not a test-first cycle.
+For example in validator.py, there is only one rule so theres nothing repeated to combine. I left the v=TaskValidator() lines
+because its only one short line that is repeated twice. 
+**What this cycle established:** This cycle established two things. First is an empty title is rejected with the correct 
+message. Before cycle 1, nothing checked this, now validate("","Maths") returned ["Title is required."] and a test 
+checks it every time I run the suite. Second is that the test works. Since I saw it fail first then pass as green, i now
+know the test can detect when the rule is missing. A test that had always passed wouldnt prove that. 
