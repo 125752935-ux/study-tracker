@@ -26,3 +26,15 @@ because its only one short line that is repeated twice.
 message. Before cycle 1, nothing checked this, now validate("","Maths") returned ["Title is required."] and a test 
 checks it every time I run the suite. Second is that the test works. Since I saw it fail first then pass as green, i now
 know the test can detect when the rule is missing. A test that had always passed wouldnt prove that. 
+
+## Cycle 2- Title of only spaces is rejected (26/11/26)
+
+1. **Requirement:** A title made of only spaces should be invalid. My input was a title of "   " and a subject of "Maths", 
+and I expect  ["Title is required."]
+2. **New Test:** I will input 'test_spaces_only_title_is_invalid'. It should fail because my code only checks 'title ==""
+ and "   " is not equal to ""', so validate returns []. 
+3. **Failing result:** The error was 'AssertionError: assert[] == ['Title is required.'] The expected value was ['Title is required.'] 
+and the actual value was [], because "   " is not equal to "". It was a real failure not a setup problem because 
+pytest collected 3 tests and the other 2 still passed.
+ ![Cycle 2 red](evidence/cycle2_red.png)
+
