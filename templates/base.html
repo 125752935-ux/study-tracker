@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>{% block title %}Study Task Tracker{% endblock %}</title>
+</head>
+<body>
+  <nav>
+    <a href="{{ url_for('index') }}">All tasks</a> |
+    <a href="{{ url_for('new_task') }}">New task</a>
+  </nav>
+  <hr>
+  {% block content %}{% endblock %}
+</body>
+</html>

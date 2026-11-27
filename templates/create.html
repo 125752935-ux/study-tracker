@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>New task</h1>
+{% for error in errors %}
+  <p style="color: red;">{{ error }}</p>
+{% endfor %}
+<form method="post">
+  <p>
+    <label for="title">Title</label><br>
+    <input id="title" name="title" value="{{ form.get('title', '') }}">
+  </p>
+  <p>
+    <label for="subject">Subject</label><br>
+    <input id="subject" name="subject" value="{{ form.get('subject', '') }}">
+  </p>
+  <p>
+    <label for="description">Description (optional)</label><br>
+    <textarea id="description" name="description">{{ form.get('description', '') }}</textarea>
+  </p>
+  <button type="submit">Create task</button>
+</form>
+{% endblock %}
