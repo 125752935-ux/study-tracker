@@ -113,3 +113,10 @@ I used '> 50' so that exactly 50 is still allowed.
 5. **Passing result:** I reran the whole suite with python -m pytest -v and all 6 tests passed, including 
 the 50 character boundary test.
 ![Cycle 4 green](evidence/cycle4_green.png)
+
+6. **Refactoring:** 'title.strip()' was written 2 times, so i stripped title and subject once at the start of the method and used the results in each check.
+I reran the suite and all 6 tests still passed, so the behaviour didn't change.
+![Cycle 4 refactor](evidence/cycle4_refactor.png)
+
+**What this cycle established:** A title longer than 50 characters is now rejected and a title of exactly 50 is still accepted, so the limit is in the right place.
+The length check comes after the required title check and before the subject check as the spec requires. 
