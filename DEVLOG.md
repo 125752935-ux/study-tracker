@@ -31,7 +31,7 @@ know the test can detect when the rule is missing. A test that had always passed
 
 1. **Requirement:** A title made of only spaces should be invalid. My input was a title of "   " and a subject of "Maths", 
 and I expect  ["Title is required."]
-2. **New Test:** I will input 'test_spaces_only_title_is_invalid'. It should fail because my code only checks 'title ==""
+2. **New Test:** The test is called 'test_spaces_only_title_is_invalid'.It should fail because my code only checks 'title ==""
  and "   " is not equal to ""', so validate returns []. 
 3. **Failing result:** The error was 'AssertionError: assert[] == ['Title is required.'] The expected value was ['Title is required.'] 
 and the actual value was [], because "   " is not equal to "". It was a real failure not a setup problem because 
