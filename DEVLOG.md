@@ -55,3 +55,14 @@ the missing rule. After the refactor, all 3 tests still passed, so moving the se
 because I named the file Cycle2_red.png with a capital C, so git couldn't find it. The second "Cycle 2 RED" commit adds the screenshot and my fix to 
 number two (New Test). 
 
+## Cycle 3- Subject is required
+
+1. **Requirement:** The subject is required. My input was a title of "Essay" and a subject of "", 
+and I expect ["Subject is required."]
+2. **New Test:** The test is called test_empty_subject_is_invalid. It should fail because my code has no subject rule yet. The title 
+"Essay" is valid so validate returns [] which does not match the expected error. 
+3. **Failing result:** The error was 'AssertionError: assert [] == ["Subject is required."]'. The expected value was ["Subject is required."]
+and the actual value was [], because there is no subject rule. It was a real failure and not a setup problem, because pytest collected 4 tests
+and the other 3 still passed. 
+![Cycle 3 red](evidence/cycle3_red.png)
+

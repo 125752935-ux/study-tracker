@@ -16,3 +16,7 @@ def test_empty_title_is_invalid(v):
 # Cycle 2: a title of only spaces is invalid
 def test_spaces_only_title_is_invalid(v):
     assert v.validate("   ", "Maths") == ["Title is required."]
+
+#Cycle 3: Subject is required
+def test_empty_subject_is_invalid(v):
+    assert v.validate("Essay", "") == ["Subject is required."]
