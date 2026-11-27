@@ -41,5 +41,12 @@ pytest collected 3 tests and the other 2 still passed.
 so a title of only spaces becomes "" and is rejected. 
 5. **Passing result:** I reran the whole suite with python -m pytest -v and all 3 tests passed.
  ![Cycle 2 green](evidence/cycle2_green.png)
+6. **Refactoring** 'v = TaskValidator' was repeated 3 times, so I moved it into a pytest fixture. The setup is written once instead 
+of three times and pytest still gives each test its own new validator, so the test stays independent. I reran the suite and all 3
+tests still passed, so nothing broke thankfully. 
+![Cycle 2 refactor](evidence/cycle2_refactor.png)
 
+**What this cycle established:** Now, a title of only spaces is rejected with the error "Title is required.", not just a completely 
+empty title. The test failed first because my code only checked for an exactly empty string ("") which showed the test could detect 
+the missing rule. After the refactor, all 3 tests still passed, so moving the setup into a fixture did not change any results. 
 
