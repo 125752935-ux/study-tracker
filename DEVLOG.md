@@ -100,9 +100,16 @@ reported first. All 4 tests passed after the change, so the earlier title rules 
 ["Title must be 50 characters or fewer."]
 
 2. **New test:** 'Test_title_of_51_chars_is_invalid' should fail because there is no length rule so validate returns [].
-I also added 'test_title_of_exactly_50_chars_is_valid' which i expect to pass straight away because 50 characters is allowed. It is a boundary test not a red test. 
+I also added 'Test_title_of_exactly_50_chars_is_valid' which i expect to pass straight away because 50 characters is allowed. It is a boundary test not a red test. 
 
 3. **Failing results:** The error was 'AssertionError: assert [] == ['Title must be 50 characters or fewer.'].
 The expected value was ['Title must be 50 characters or fewer.'] and the actual value was [], because there is no length rule. It was a real failure not a setup problem
 since pytest collected 6 tests and the other 5 passed, including the 50 character boundary test. 
 ![Cycle 4 red](evidence/cycle4_red.png)
+
+4. **Change made:** I added a check after the required-title check: if the length of the stripped title is more than 50, it returns ["Title must be 50 characters or fewer."].
+I used '> 50' so that exactly 50 is still allowed. 
+
+5. **Passing result:** I reran the whole suite with python -m pytest -v and all 6 tests passed, including 
+the 50 character boundary test.
+![Cycle 4 green](evidence/cycle4_green.png)
