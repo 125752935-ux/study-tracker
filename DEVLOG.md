@@ -93,3 +93,16 @@ a different error message, so combining them would make the code harder to read.
 **What this cycle established:** An empty subject is now rejected with the error ["Subject is required."]. The test failed first because there was
 no subject rule, which showed the test could detect it was missing. Since i put the subject check after the title check, a missing title is still 
 reported first. All 4 tests passed after the change, so the earlier title rules still work. 
+
+## Cycle 4- Title is at most 50 characters
+
+1. **Requirements:** A title can be at most 50 characters. My input was a title of 51 letters and the subject "Maths", and I expect 
+["Title must be 50 characters or fewer."]
+
+2. **New test:** 'Test_title_of_51_chars_is_invalid' should fail because there is no length rule so validate returns [].
+I also added 'test_title_of_exactly_50_chars_is_valid' which i expect to pass straight away because 50 characters is allowed. It is a boundary test not a red test. 
+
+3. **Failing results:** The error was 'AssertionError: assert [] == ['Title must be 50 characters or fewer.'].
+The expected value was ['Title must be 50 characters or fewer.'] and the actual value was [], because there is no length rule. It was a real failure not a setup problem
+since pytest collected 6 tests and the other 5 passed, including the 50 character boundary test. 
+![Cycle 4 red](evidence/cycle4_red.png)
