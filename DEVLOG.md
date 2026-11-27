@@ -37,4 +37,9 @@ and I expect  ["Title is required."]
 and the actual value was [], because "   " is not equal to "". It was a real failure not a setup problem because 
 pytest collected 3 tests and the other 2 still passed.
  ![Cycle 2 red](evidence/cycle2_red.png)
+4. **Change made:** I changed 'if title == "":' to if title.strip() == "":. This removes spaces from the start and end of the title, 
+so a title of only spaces becomes "" and is rejected. 
+5. **Passing result:** I reran the whole suite with python -m pytest -v and all 3 tests passed.
+ ![Cycle 2 green](evidence/cycle2_green.png)
+
 

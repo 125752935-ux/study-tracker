@@ -1,5 +1,5 @@
 class TaskValidator:
     def validate(self, title, subject, description=""):
-        if title == "":
+        if title.strip() == "":
             return ["Title is required."]
         return []
