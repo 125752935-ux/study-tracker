@@ -48,5 +48,10 @@ tests still passed, so nothing broke thankfully.
 
 **What this cycle established:** Now, a title of only spaces is rejected with the error "Title is required.", not just a completely 
 empty title. The test failed first because my code only checked for an exactly empty string ("") which showed the test could detect 
-the missing rule. After the refactor, all 3 tests still passed, so moving the setup into a fixture did not change any results. 
+the missing rule. After the refactor, all 3 tests still passed, so moving the setup into a fixture did not change any results.
+
+
+**Note:** There are two "Cycle 2 RED" commits. The first "Cycle 2 RED" commits the failing test and items 1-3. The red screenshot was missing from it 
+because I named the file Cycle2_red.png with a capital C, so git couldn't find it. The second "Cycle 2 RED" commit adds the screenshot and my fix to 
+number two (New Test). 
 
