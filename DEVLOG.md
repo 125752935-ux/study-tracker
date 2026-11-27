@@ -120,3 +120,8 @@ I reran the suite and all 6 tests still passed, so the behaviour didn't change.
 
 **What this cycle established:** A title longer than 50 characters is now rejected and a title of exactly 50 is still accepted, so the limit is in the right place.
 The length check comes after the required title check and before the subject check as the spec requires. 
+
+## Additional tests (27/11/26)
+I added 6 tests for surrounding whitespace, error priority and the optional description. They all passed the first time I ran them because my existing rules
+already handled these cases, so they are regression tests, not test-first cycles. They protect these behaviours if the code changes later.
+![Regression tests](evidence/regression_tests.png)
