@@ -19,7 +19,8 @@ up the styling.
 On my first test run, it failed with an ImportError. This is because the class was in a 
 file inside .venv. pytest collected 0 tests. I learned it was a setup error and not a real
 failing test. Another small thing that took me too long to figure out was that git couldn't 
-find Cycle2_red.png since I used a capital C. 
+find Cycle2_red.png since I used a capital C. I ended up asking a friend of mine for help 
+who is in data science and he pointed out the mistake immediately. 
 
 ## What my tests do not establish
 My tests only check the TaskValidator class, not the web pages or the database. As an example,
