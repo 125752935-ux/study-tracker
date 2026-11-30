@@ -1,32 +1,44 @@
 # Study Task Tracker
 
-A small Flask app to list, create and view study tasks. Tasks are saved in SQLite.
+My IS2208 Flask app. You can add study tasks, see a list of them and open each one.
+Tasks are saved in a SQLite database.
 
-**Assessment route:** standard (Parts 1–7).
-
-## Setup
-Run these from the `study-tracker` folder:
+## How to set it up
+Open a terminal in the study-tracker folder and run:
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-## Run the app
+## How to run it
 ```bash
 python app.py
 ```
-Open http://127.0.0.1:5001
+Then go to http://127.0.0.1:5001 (I used port 5001 because 5000 didn't work on my laptop).
 
-## Database
-The database (`tasks.db`) is created automatically from `setup.sql` when the app starts.
-
-Optional sample data:
+## The database
+You don't need to do anything. The app makes tasks.db from setup.sql when it starts.
+To add some example tasks:
 ```bash
 sqlite3 tasks.db < sample_data.sql
 ```
 
-## Run the tests
+## How to run the tests
 ```bash
 python -m pytest -v
 ```
+
+## References
+- Flask documentation – https://flask.palletsprojects.com/
+- pytest documentation – https://docs.pytest.org/
+- Python sqlite3 documentation – https://docs.python.org/3/library/sqlite3.html
+- IS2208 lecture notes and tutorials
+- A friend of mine in final year data science also looked over the project 
+for any discrepancy. They pointed out my mistake and I fixed from there. 
+
+- Use of GEN-AI: I used claude for guidance at a few stages throughout this project. It guided me how to setup github,
+it helped me with certain commands, and it helped for some errors that I was unable to solve. It guided me in fixing 
+them. I did use this as a last resort after copious amounts of trial and error. Other than this guidance, it was all
+my own work. 
+
